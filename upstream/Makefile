@@ -59,7 +59,7 @@ vet: ## Run go vet against code.
 	go vet ./...
 
 .PHONY: test
-test: fmt vet ## Run tests.
+test: ## Run tests.
 	go test ./... -coverprofile cover.out
 
 .PHONY: build
@@ -67,8 +67,8 @@ build: fmt vet ## Build binary.
 	go build -o bin/secret-service ./cmd/controller
 
 .PHONY: run
-run: fmt vet ## Run locally.
-	go run ./cmd/secret-service
+run: ## Run locally.
+	go run ./cmd/controller
 
 .PHONY: tidy
 tidy: ## Run go mod tidy.
@@ -125,12 +125,6 @@ logs: ## Show controller logs.
 status: ## Show controller status.
 	kubectl get deployment workload-controller -n syncer-service
 	kubectl get pods -n syncer-service -l app=workload-controller
-
-.PHONY: clean
-clean: ## Clean build artifacts.
-	rm -f bin/workload-controller
-	rm -f cover.out
-	rm -rf vendor/
 
 ##@ Complete workflow
 
